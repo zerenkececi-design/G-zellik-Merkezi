@@ -1,0 +1,781 @@
+
+/* Genel ayarlar */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #fffafa;
+    color: #5c4650;
+}
+
+/* Üst menü */
+header {
+    background-color: white;
+    padding: 20px 7%;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.navbar h1 {
+    color: #d58ba8;
+    font-size: 28px;
+}
+
+.navbar ul {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+}
+
+.navbar a {
+    text-decoration: none;
+    color: #674e5a;
+    transition: 0.3s;
+}
+
+.navbar a:hover {
+    color: #d58ba8;
+}
+
+/* Ana ekran */
+.hero {
+    height: 550px;
+    background: linear-gradient(
+        rgba(80, 40, 55, 0.25),
+        rgba(80, 40, 55, 0.25)
+    ), url("https://images.unsplash.com/photo-1560750588-73207b1ef5b8?w=1600") center/cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+}
+
+.hero-content h2 {
+    font-size: 48px;
+    margin-bottom: 20px;
+}
+
+.hero-content p {
+    font-size: 19px;
+    margin-bottom: 30px;
+}
+
+.btn {
+    display: inline-block;
+    background-color: #d58ba8;
+    color: white;
+    padding: 15px 30px;
+    text-decoration: none;
+    border-radius: 30px;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background-color: #b96d8b;
+}
+
+/* Bölüm başlıkları */
+section h2 {
+    text-align: center;
+    color: #c77e9b;
+    font-size: 32px;
+    margin-bottom: 30px;
+}
+
+/* Hakkımızda */
+.about {
+    padding: 80px 15%;
+    text-align: center;
+}
+
+.about p {
+    font-size: 18px;
+    line-height: 1.8;
+}
+
+/* Hizmetler */
+.services {
+    padding: 80px 8%;
+    background-color: #fff0f5;
+}
+
+.service-container {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.service-card {
+    background-color: white;
+    padding: 35px 25px;
+    width: 280px;
+    text-align: center;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+    transition: 0.3s;
+}
+
+.service-card:hover {
+    transform: translateY(-8px);
+}
+
+.service-card h3 {
+    color: #c77e9b;
+    margin-bottom: 15px;
+}
+
+/* Fiyatlar */
+.prices {
+    padding: 80px 10%;
+    text-align: center;
+}
+
+.prices p {
+    padding: 15px;
+    border-bottom: 1px solid #f0dce4;
+    font-size: 18px;
+}
+
+/* Randevu */
+.appointment {
+    background-color: #fff0f5;
+    padding: 80px 10%;
+    text-align: center;
+}
+
+#appointmentForm {
+    max-width: 500px;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+#appointmentForm input,
+#appointmentForm select {
+    padding: 15px;
+    border: 1px solid #e8c5d3;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+#appointmentForm button {
+    padding: 15px;
+    background-color: #d58ba8;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+#appointmentForm button:hover {
+    background-color: #b96d8b;
+}
+
+/* İletişim */
+.contact {
+    padding: 70px 10%;
+    text-align: center;
+}
+
+.contact p {
+    margin: 12px;
+}
+
+/* Alt bilgi */
+footer {
+    background-color: #d58ba8;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+/* Telefon uyumluluğu */
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .navbar ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .hero-content h2 {
+        font-size: 32px;
+    }
+}
+
+/* Hizmet açıklaması */
+.section-description {
+    text-align: center;
+    margin-top: -15px;
+    margin-bottom: 35px;
+    color: #947783;
+}
+
+/* Hizmet kartlarının fotoğrafları */
+.service-card {
+    overflow: hidden;
+    padding: 0 0 25px 0;
+}
+
+.service-card img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+    display: block;
+    margin-bottom: 20px;
+}
+
+.service-card h3 {
+    font-size: 22px;
+    margin-bottom: 12px;
+}
+
+.service-card p {
+    padding: 0 15px;
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+.service-card span {
+    color: #c77e9b;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+/* Ana sayfa geliştirmeleri */
+.hero {
+    height: 620px;
+    position: relative;
+    background-position: center;
+}
+
+.hero-content {
+    max-width: 850px;
+    padding: 20px;
+    animation: fadeIn 1.2s ease;
+}
+
+.hero-content h2 {
+    font-family: Georgia, serif;
+    font-size: 58px;
+    font-weight: normal;
+    line-height: 1.2;
+}
+
+.hero-content p {
+    font-size: 20px;
+    letter-spacing: 1px;
+}
+
+/* Menü geliştirmeleri */
+header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.navbar {
+    min-height: 45px;
+}
+
+.navbar h1 {
+    font-family: Georgia, serif;
+    letter-spacing: 1px;
+}
+
+.navbar a {
+    font-size: 15px;
+    font-weight: 500;
+}
+
+/* Buton animasyonu */
+.btn {
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(150, 80, 110, 0.2);
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(150, 80, 110, 0.3);
+}
+
+/* Sayfa açılış animasyonu */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Mobil görünüm */
+@media (max-width: 768px) {
+    .hero {
+        height: 480px;
+    }
+
+    .hero-content h2 {
+        font-size: 36px;
+    }
+
+    .hero-content p {
+        font-size: 16px;
+    }
+}
+
+/* Fotoğraf galerisi */
+.gallery {
+    padding: 80px 8%;
+    background-color: white;
+}
+
+.gallery-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    max-width: 1000px;
+    margin: auto;
+}
+
+.gallery-item {
+    height: 280px;
+    overflow: hidden;
+    border-radius: 15px;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.08);
+}
+
+/* Mobil galeri */
+@media (max-width: 600px) {
+    .gallery-container {
+        grid-template-columns: 1fr;
+    }
+
+    .gallery-item {
+        height: 240px;
+    }
+}
+
+/* WhatsApp butonu */
+.whatsapp-button {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    background-color: #25D366;
+    color: white;
+    text-decoration: none;
+    padding: 15px 22px;
+    border-radius: 30px;
+    font-size: 14px;
+    font-weight: bold;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    z-index: 999;
+    transition: 0.3s;
+}
+
+.whatsapp-button:hover {
+    transform: translateY(-5px);
+    background-color: #1eae54;
+}
+
+/* Profesyonel fiyat kartları */
+.prices {
+    background-color: #fff7fa;
+}
+
+.price-container {
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+.price-card {
+    position: relative;
+    background: white;
+    width: 290px;
+    padding: 40px 25px;
+    border-radius: 18px;
+    text-align: center;
+    box-shadow: 0 5px 25px rgba(150, 80, 110, 0.08);
+    transition: 0.3s;
+}
+
+.price-card:hover {
+    transform: translateY(-8px);
+}
+
+.price-card h3 {
+    color: #bd7893;
+    margin-bottom: 20px;
+    font-size: 21px;
+}
+
+.price-card .price {
+    font-size: 34px;
+    font-weight: bold;
+    color: #d58ba8;
+    margin-bottom: 25px;
+}
+
+.price-card p:not(.price) {
+    padding: 10px 0;
+    border-bottom: 1px solid #f6e7ed;
+}
+
+.price-btn {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 12px 25px;
+    background: #d58ba8;
+    color: white;
+    text-decoration: none;
+    border-radius: 25px;
+    transition: 0.3s;
+}
+
+.price-btn:hover {
+    background: #b96d8b;
+}
+
+.price-card.featured {
+    border: 2px solid #d58ba8;
+    transform: scale(1.04);
+}
+
+.popular {
+    display: inline-block;
+    background: #d58ba8;
+    color: white;
+    padding: 6px 15px;
+    border-radius: 20px;
+    font-size: 11px;
+    margin-bottom: 20px;
+}
+
+/* YÖNETİCİ PANELİ */
+
+.admin-body {
+    background: #fff0f5;
+    min-height: 100vh;
+    padding: 30px;
+}
+
+.admin-login {
+    background: white;
+    max-width: 400px;
+    margin: 100px auto;
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 5px 30px rgba(0,0,0,0.08);
+}
+
+.admin-login h1 {
+    color: #c77e9b;
+    margin-bottom: 15px;
+}
+
+.admin-login p {
+    margin-bottom: 25px;
+}
+
+.admin-login input {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 15px;
+    border: 1px solid #e8c5d3;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+.admin-login button,
+.logout-button {
+    background: #d58ba8;
+    color: white;
+    border: none;
+    padding: 13px 25px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.admin-login button {
+    width: 100%;
+}
+
+#loginMessage {
+    color: #d33;
+    margin-top: 15px;
+}
+
+.admin-dashboard {
+    max-width: 1200px;
+    margin: 40px auto;
+    background: white;
+    padding: 35px;
+    border-radius: 18px;
+}
+
+.admin-dashboard h1 {
+    color: #c77e9b;
+    margin-bottom: 10px;
+}
+
+.admin-stat {
+    background: #fff0f5;
+    padding: 25px;
+    border-radius: 15px;
+    margin: 30px 0;
+    width: 220px;
+}
+
+.admin-stat h2 {
+    color: #c77e9b;
+    font-size: 35px;
+    margin-top: 10px;
+}
+
+.table-wrapper {
+    overflow-x: auto;
+    margin-top: 20px;
+}
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 650px;
+}
+
+.admin-table th,
+.admin-table td {
+    padding: 14px;
+    border-bottom: 1px solid #f0dce4;
+    text-align: left;
+}
+
+.admin-table th {
+    background: #fff0f5;
+    color: #9e627d;
+}
+
+.admin-table td button {
+    background: #d58ba8;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    margin: 3px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.admin-table td button:hover {
+    opacity: 0.8;
+}
+
+.logout-button {
+    margin-top: 30px;
+    background: #777;
+}
+
+@media (max-width: 600px) {
+    .admin-body {
+        padding: 12px;
+    }
+
+    .admin-dashboard {
+        padding: 20px;
+    }
+
+    .admin-login {
+        padding: 25px;
+        margin-top: 60px;
+    }
+}
+.search-box {
+    margin: 20px 0;
+}
+
+.search-box input {
+    width: 100%;
+    max-width: 400px;
+    padding: 13px;
+    border: 1px solid #e8b8cc;
+    border-radius: 10px;
+    outline: none;
+    font-size: 15px;
+}
+
+.search-box input:focus {
+    border-color: #d96b9b;
+    box-shadow: 0 0 5px #f3c5d8;
+}
+.status-approved {
+    color: #168044;
+    background-color: #d9f5e4;
+    font-weight: bold;
+    border-radius: 8px;
+}
+
+.status-pending {
+    color: #b87512;
+    background-color: #fff0cf;
+    font-weight: bold;
+    border-radius: 8px;
+}
+
+/* Onaylanmış randevu */
+.status-approved {
+    color: #168044;
+    background-color: #d9f5e4;
+    font-weight: bold;
+    border-radius: 8px;
+}
+
+/* Bekleyen randevu */
+.status-pending {
+    color: #b87512;
+    background-color: #fff0cf;
+    font-weight: bold;
+    border-radius: 8px;
+}
+
+/* İstatistik kartları */
+.admin-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin: 25px 0;
+}
+
+.admin-stats .admin-stat {
+    padding: 25px;
+    background: white;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+}
+
+.admin-stats .admin-stat h3 {
+    font-size: 16px;
+    margin-bottom: 12px;
+}
+
+.admin-stats .admin-stat h2 {
+    font-size: 32px;
+    color: #d96b9b;
+}
+
+.admin-stats .pending-card h2 {
+    color: #d99425;
+}
+
+.admin-stats .approved-card h2 {
+    color: #168044;
+}
+
+/* Randevu durum renkleri */
+.status-approved {
+    color: #168044;
+    background-color: #d9f5e4;
+    font-weight: bold;
+    border-radius: 8px;
+}
+
+.status-pending {
+    color: #b87512;
+    background-color: #fff0cf;
+    font-weight: bold;
+    border-radius: 8px;
+}
+
+/* Mobil uyum */
+@media (max-width: 700px) {
+    .admin-stats {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Randevu detay penceresi */
+.detail-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    padding: 20px;
+}
+
+.detail-content {
+    background: white;
+    width: 100%;
+    max-width: 450px;
+    padding: 30px;
+    border-radius: 18px;
+    position: relative;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.2);
+}
+
+.detail-content h2 {
+    color: #d96b9b;
+    margin-bottom: 25px;
+}
+
+.detail-content p {
+    margin: 15px 0;
+    color: #444;
+    overflow-wrap: anywhere;
+}
+
+.detail-content button {
+    background: #d96b9b;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.detail-content .detail-close {
+    position: absolute;
+    right: 15px;
+    top: 12px;
+    background: transparent;
+    color: #555;
+    font-size: 25px;
+    padding: 0 8px;
+}

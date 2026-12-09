@@ -1,0 +1,374 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yönetici Paneli</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="admin-body">
+
+    <!-- Yönetici Girişi -->
+    <div class="admin-login" id="loginBox">
+        <h1>Yönetici Girişi</h1>
+        <p>Güzellik Merkezi Yönetim Paneli</p>
+
+        <input type="text" id="username" placeholder="Kullanıcı Adı">
+        <input type="password" id="password" placeholder="Şifre">
+
+        <button onclick="login()">Giriş Yap</button>
+
+        <p id="loginMessage"></p>
+    </div>
+
+    <!-- Yönetici Paneli -->
+    <div class="admin-dashboard" id="dashboard" style="display:none;">
+
+        <h1>Yönetici Paneli</h1>
+        <p>Randevu Yönetimi</p>
+
+        <!-- İstatistik Kartları -->
+        <div class="admin-stats">
+
+            <div class="admin-stat">
+                <h3>Toplam Randevu</h3>
+                <h2 id="totalAppointments">0</h2>
+            </div>
+
+            <div class="admin-stat pending-card">
+                <h3>Bekleyen Randevu</h3>
+                <h2 id="pendingAppointments">0</h2>
+            </div>
+
+            <div class="admin-stat approved-card">
+                <h3>Onaylanan Randevu</h3>
+                <h2 id="approvedAppointments">0</h2>
+            </div>
+
+        </div>
+
+        <!-- Randevu Arama -->
+        <div class="search-box">
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="İsim veya telefon numarası ara..."
+                oninput="searchAppointments()"
+            >
+        </div>
+
+        <h2>Gelen Randevular</h2>
+
+        <div class="table-wrapper">
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>Ad Soyad</th>
+                        <th>Telefon</th>
+                        <th>Hizmet</th>
+                        <th>Tarih</th>
+                        <th>Durum</th>
+                        <th>İşlem</th>
+                    </tr>
+                </thead>
+
+                <tbody id="appointmentList"></tbody>
+            </table>
+        </div>
+
+        <button onclick="logout()" class="logout-button">
+            Çıkış Yap
+        </button>
+
+    </div>
+
+    <!-- Randevu Detay Penceresi -->
+    <div class="detail-modal" id="detailModal">
+
+        <div class="detail-content">
+
+            <button class="detail-close" onclick="closeDetails()">×</button>
+
+            <h2>Randevu Detayları</h2>
+
+            <p><strong>Ad Soyad:</strong> <span id="detailName"></span></p>
+
+            <p><strong>Telefon:</strong> <span id="detailPhone"></span></p>
+
+            <p><strong>Hizmet:</strong> <span id="detailService"></span></p>
+
+            <p><strong>Tarih:</strong> <span id="detailDate"></span></p>
+
+            <p><strong>Durum:</strong> <span id="detailStatus"></span></p>
+
+            <button onclick="closeDetails()">Kapat</button>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        // Yönetici girişi
+        function login() {
+
+            const username = document.getElementById("username").value;
+            const password = document.getElementById("password").value;
+
+            if (username === "admin" && password === "1234") {
+
+                document.getElementById("loginBox").style.display = "none";
+                document.getElementById("dashboard").style.display = "block";
+
+                showAppointments();
+
+            } else {
+
+                document.getElementById("loginMessage").textContent =
+                    "Kullanıcı adı veya şifre hatalı!";
+
+            }
+        }
+
+
+        // Randevuları göster
+        function showAppointments() {
+
+            const appointments = JSON.parse(
+                localStorage.getItem("appointments") || "[]"
+            );
+
+            // Randevuları tarihe göre sırala
+            appointments.sort((a, b) => {
+                return new Date(a.date) - new Date(b.date);
+            });
+
+            localStorage.setItem(
+                "appointments",
+                JSON.stringify(appointments)
+            );
+
+            const list = document.getElementById("appointmentList");
+
+            // Toplam randevu sayısı
+            document.getElementById("totalAppointments").textContent =
+                appointments.length;
+
+            // Bekleyen randevu sayısı
+            const pendingCount = appointments.filter(
+                appointment => appointment.status !== "Onaylandı"
+            ).length;
+
+            document.getElementById("pendingAppointments").textContent =
+                pendingCount;
+
+            // Onaylanan randevu sayısı
+            const approvedCount = appointments.filter(
+                appointment => appointment.status === "Onaylandı"
+            ).length;
+
+            document.getElementById("approvedAppointments").textContent =
+                approvedCount;
+
+            list.innerHTML = "";
+
+            if (appointments.length === 0) {
+
+                list.innerHTML =
+                    '<tr><td colspan="6">Henüz randevu bulunmuyor.</td></tr>';
+
+                return;
+            }
+
+            appointments.forEach((appointment, index) => {
+
+                const row = document.createElement("tr");
+
+                const values = [
+                    appointment.name,
+                    appointment.phone,
+                    appointment.service,
+                    appointment.date,
+                    appointment.status
+                ];
+
+                // Tablo hücrelerini oluştur
+                values.forEach((value, cellIndex) => {
+
+                    const cell = document.createElement("td");
+                    cell.textContent = value;
+
+                    // Durum renkleri
+                    if (cellIndex === 4) {
+
+                        if (value === "Onaylandı") {
+                            cell.classList.add("status-approved");
+                        } else {
+                            cell.classList.add("status-pending");
+                        }
+
+                    }
+
+                    row.appendChild(cell);
+
+                });
+
+                // İşlem butonları
+                const actionCell = document.createElement("td");
+
+                // Detay butonu
+                const detailButton = document.createElement("button");
+                detailButton.textContent = "Detay";
+                detailButton.onclick = () => showDetails(index);
+
+                // Onayla butonu
+                const approveButton = document.createElement("button");
+                approveButton.textContent = "Onayla";
+                approveButton.onclick = () => approveAppointment(index);
+
+                // Sil butonu
+                const deleteButton = document.createElement("button");
+                deleteButton.textContent = "Sil";
+                deleteButton.onclick = () => deleteAppointment(index);
+
+                actionCell.appendChild(detailButton);
+                actionCell.appendChild(approveButton);
+                actionCell.appendChild(deleteButton);
+
+                row.appendChild(actionCell);
+                list.appendChild(row);
+
+            });
+
+        }
+
+
+        // Randevu arama
+        function searchAppointments() {
+
+            const searchValue = document
+                .getElementById("searchInput")
+                .value.toLowerCase();
+
+            const rows = document.querySelectorAll(
+                "#appointmentList tr"
+            );
+
+            rows.forEach(function(row) {
+
+                const rowText = row.textContent.toLowerCase();
+
+                row.style.display = rowText.includes(searchValue)
+                    ? ""
+                    : "none";
+
+            });
+
+        }
+
+
+        // Randevu detaylarını göster
+        function showDetails(index) {
+
+            const appointments = JSON.parse(
+                localStorage.getItem("appointments") || "[]"
+            );
+
+            const appointment = appointments[index];
+
+            if (!appointment) {
+                return;
+            }
+
+            document.getElementById("detailName").textContent =
+                appointment.name;
+
+            document.getElementById("detailPhone").textContent =
+                appointment.phone;
+
+            document.getElementById("detailService").textContent =
+                appointment.service;
+
+            document.getElementById("detailDate").textContent =
+                appointment.date;
+
+            document.getElementById("detailStatus").textContent =
+                appointment.status;
+
+            document.getElementById("detailModal").style.display = "flex";
+
+        }
+
+
+        // Detay penceresini kapat
+        function closeDetails() {
+
+            document.getElementById("detailModal").style.display = "none";
+
+        }
+
+
+        // Randevu onaylama
+        function approveAppointment(index) {
+
+            const appointments = JSON.parse(
+                localStorage.getItem("appointments") || "[]"
+            );
+
+            appointments[index].status = "Onaylandı";
+
+            localStorage.setItem(
+                "appointments",
+                JSON.stringify(appointments)
+            );
+
+            showAppointments();
+            searchAppointments();
+
+        }
+
+
+        // Randevu silme
+        function deleteAppointment(index) {
+
+            if (!confirm("Bu randevuyu silmek istiyor musunuz?")) {
+                return;
+            }
+
+            const appointments = JSON.parse(
+                localStorage.getItem("appointments") || "[]"
+            );
+
+            appointments.splice(index, 1);
+
+            localStorage.setItem(
+                "appointments",
+                JSON.stringify(appointments)
+            );
+
+            closeDetails();
+            showAppointments();
+            searchAppointments();
+
+        }
+
+
+        // Çıkış yapma
+        function logout() {
+
+            closeDetails();
+
+            document.getElementById("dashboard").style.display = "none";
+            document.getElementById("loginBox").style.display = "block";
+
+            document.getElementById("username").value = "";
+            document.getElementById("password").value = "";
+
+        }
+
+    </script>
+
+</body>
+</html>
